@@ -1,0 +1,1591 @@
+{
+  "start": "-PT3H",
+  "periodOverride": "auto",
+  "variables": [
+    {
+      "type": "pattern",
+      "pattern": "j-XXXXXXXXXXXXX",
+      "inputType": "select",
+      "id": "ClusterId",
+      "label": "EMR ClusterId",
+      "search": "{AWS/ElasticMapReduce,JobFlowId}",
+      "populateFrom": "JobFlowId"
+    }
+  ],
+  "widgets": [
+    {
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "background": "transparent",
+        "markdown": "# 🖥️  EMR Cluster Health\nSwitch cluster with the **ClusterId** selector ↑ (auto-populated from live JobFlowIds). &nbsp;|&nbsp; Sources: **native** `AWS/ElasticMapReduce` · free · 5‑min &nbsp;•&nbsp; **system + JVM** `CWAgent` · 1‑min. &nbsp;|&nbsp; Thresholds: 🟩 healthy &nbsp; 🟧 warning &nbsp; 🟥 critical"
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 2,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "background": "transparent",
+        "markdown": "### 📊 Health Snapshot\nIs the cluster alive, are jobs failing, are nodes/blocks healthy, is YARN under pressure?"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 4,
+      "width": 3,
+      "height": 3,
+      "properties": {
+        "title": "Idle?",
+        "view": "singleValue",
+        "sparkline": true,
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 300,
+        "legend": {
+          "position": "hidden"
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "IsIdle",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "label": "IsIdle [${LAST}]",
+              "color": "#7f7f7f"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 3,
+      "y": 4,
+      "width": 3,
+      "height": 3,
+      "properties": {
+        "title": "Apps Running",
+        "view": "singleValue",
+        "sparkline": true,
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 300,
+        "legend": {
+          "position": "hidden"
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "AppsRunning",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "label": "[${LAST}]",
+              "color": "#1f77b4"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 6,
+      "y": 4,
+      "width": 3,
+      "height": 3,
+      "properties": {
+        "title": "Apps Pending",
+        "view": "singleValue",
+        "sparkline": true,
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 300,
+        "legend": {
+          "position": "hidden"
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "AppsPending",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "label": "[${LAST}]",
+              "color": "#ff9900"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 9,
+      "y": 4,
+      "width": 3,
+      "height": 3,
+      "properties": {
+        "title": "Apps Failed",
+        "view": "singleValue",
+        "sparkline": true,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 300,
+        "legend": {
+          "position": "hidden"
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "AppsFailed",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "label": "[${LAST}]",
+              "color": "#d62728"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 4,
+      "width": 3,
+      "height": 3,
+      "properties": {
+        "title": "Core Nodes",
+        "view": "singleValue",
+        "sparkline": true,
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 300,
+        "legend": {
+          "position": "hidden"
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "CoreNodesRunning",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "label": "[${LAST}]",
+              "color": "#2ca02c"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 15,
+      "y": 4,
+      "width": 3,
+      "height": 3,
+      "properties": {
+        "title": "Missing Blocks",
+        "view": "singleValue",
+        "sparkline": true,
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 300,
+        "legend": {
+          "position": "hidden"
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "MissingBlocks",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "label": "[${LAST}]",
+              "color": "#d62728"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 18,
+      "y": 4,
+      "width": 3,
+      "height": 3,
+      "properties": {
+        "title": "Unhealthy Nodes",
+        "view": "singleValue",
+        "sparkline": true,
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 300,
+        "legend": {
+          "position": "hidden"
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "MRUnhealthyNodes",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "label": "[${LAST}]",
+              "color": "#d62728"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 21,
+      "y": 4,
+      "width": 3,
+      "height": 3,
+      "properties": {
+        "title": "Container Pending Ratio",
+        "view": "singleValue",
+        "sparkline": true,
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 300,
+        "legend": {
+          "position": "hidden"
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "ContainerPendingRatio",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "label": "[${LAST}]",
+              "color": "#ff9900"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 7,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "background": "transparent",
+        "markdown": "### 🎛️ Utilization\nHDFS fill and YARN memory headroom — the two limits that stall a cluster"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 9,
+      "width": 6,
+      "height": 6,
+      "properties": {
+        "title": "HDFS Utilization %",
+        "view": "gauge",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 300,
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        },
+        "annotations": {
+          "horizontal": [
+            {
+              "color": "#2ca02c",
+              "value": 0,
+              "label": "healthy"
+            },
+            {
+              "color": "#ff9900",
+              "value": 70,
+              "label": "warning"
+            },
+            {
+              "color": "#d62728",
+              "value": 90,
+              "label": "critical"
+            }
+          ]
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "HDFSUtilization",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "label": "HDFS [${LAST}%]"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 6,
+      "y": 9,
+      "width": 6,
+      "height": 6,
+      "properties": {
+        "title": "YARN Memory Available %  (low = bad)",
+        "view": "gauge",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 300,
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        },
+        "annotations": {
+          "horizontal": [
+            {
+              "color": "#d62728",
+              "value": 0,
+              "label": "critical"
+            },
+            {
+              "color": "#ff9900",
+              "value": 15,
+              "label": "warning"
+            },
+            {
+              "color": "#2ca02c",
+              "value": 30,
+              "label": "healthy"
+            }
+          ]
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "YARNMemoryAvailablePercentage",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "label": "Avail [${LAST}%]"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 9,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "HDFS Used % vs YARN Memory Available %",
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 300,
+        "legend": {
+          "position": "bottom"
+        },
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100,
+            "label": "HDFS Used %",
+            "showUnits": false
+          },
+          "right": {
+            "min": 0,
+            "max": 100,
+            "label": "YARN Avail %",
+            "showUnits": false
+          }
+        },
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "HDFS warn 80%",
+              "value": 80,
+              "color": "#ff9900",
+              "fill": "none"
+            },
+            {
+              "label": "HDFS crit 90%",
+              "value": 90,
+              "color": "#d62728",
+              "fill": "above"
+            }
+          ]
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "HDFSUtilization",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#1f77b4",
+              "label": "HDFS Used [${LAST}%]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "YARNMemoryAvailablePercentage",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#2ca02c",
+              "yAxis": "right",
+              "label": "YARN Avail [${LAST}%]"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 15,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "background": "transparent",
+        "markdown": "### 🧮 YARN Jobs & Containers\nApplication throughput and scheduling backlog"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 17,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "YARN Applications",
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 300,
+        "legend": {
+          "position": "bottom"
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "AppsRunning",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#1f77b4",
+              "label": "Running [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "AppsPending",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#ff9900",
+              "label": "Pending [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "AppsSubmitted",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#9467bd",
+              "label": "Submitted [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "AppsCompleted",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#2ca02c",
+              "label": "Completed [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "AppsFailed",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#d62728",
+              "label": "Failed [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "AppsKilled",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#8c564b",
+              "label": "Killed [${LAST}]"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 17,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "YARN Containers & Pending Ratio",
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 300,
+        "legend": {
+          "position": "bottom"
+        },
+        "yAxis": {
+          "left": {
+            "label": "containers",
+            "showUnits": false
+          },
+          "right": {
+            "label": "pending ratio",
+            "showUnits": false
+          }
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "ContainerAllocated",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#1f77b4",
+              "label": "Allocated [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "ContainerPending",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#ff9900",
+              "label": "Pending [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "ContainerReserved",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#9467bd",
+              "label": "Reserved [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "ContainerPendingRatio",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#d62728",
+              "yAxis": "right",
+              "label": "PendingRatio [${LAST}]"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 23,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "background": "transparent",
+        "markdown": "### 💾 HDFS Health\nCapacity, block integrity (data-loss risk) and throughput"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 25,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "HDFS Utilization % & Capacity Remaining",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 300,
+        "legend": {
+          "position": "bottom"
+        },
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100,
+            "label": "Used %",
+            "showUnits": false
+          },
+          "right": {
+            "label": "GB"
+          }
+        },
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "warn 80%",
+              "value": 80,
+              "color": "#ff9900",
+              "fill": "none"
+            },
+            {
+              "label": "crit 90%",
+              "value": 90,
+              "color": "#d62728",
+              "fill": "above"
+            }
+          ]
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "HDFSUtilization",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#1f77b4",
+              "label": "Used [${LAST}%]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "CapacityRemainingGB",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#2ca02c",
+              "yAxis": "right",
+              "label": "Remaining [${LAST}] GB"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 25,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Block Integrity  (any non-zero = investigate)",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 300,
+        "legend": {
+          "position": "bottom"
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "MissingBlocks",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#d62728",
+              "label": "Missing [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "CorruptBlocks",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#e377c2",
+              "label": "Corrupt [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "UnderReplicatedBlocks",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#ff9900",
+              "label": "UnderReplicated [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "dfs.FSNamesystem.PendingReplicationBlocks",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#7f7f7f",
+              "label": "PendingRepl [${LAST}]"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 25,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "HDFS / S3 Throughput & TotalLoad",
+        "view": "timeSeries",
+        "stacked": false,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 300,
+        "legend": {
+          "position": "bottom"
+        },
+        "yAxis": {
+          "left": {
+            "label": "bytes",
+            "showUnits": true
+          },
+          "right": {
+            "label": "TotalLoad",
+            "showUnits": false
+          }
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "HDFSBytesRead",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#1f77b4",
+              "label": "HDFS Read"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "HDFSBytesWritten",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#aec7e8",
+              "label": "HDFS Write"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "S3BytesRead",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#ff7f0e",
+              "label": "S3 Read"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "S3BytesWritten",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#ffbb78",
+              "label": "S3 Write"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "TotalLoad",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#d62728",
+              "yAxis": "right",
+              "stat": "Average",
+              "label": "TotalLoad [${LAST}]"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 31,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "background": "transparent",
+        "markdown": "### 🖧 Node Fleet\nAre the expected nodes present and healthy?"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 33,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Node Counts",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 300,
+        "legend": {
+          "position": "bottom"
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "CoreNodesRunning",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#2ca02c",
+              "label": "CoreRunning [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "CoreNodesPending",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#ff9900",
+              "label": "CorePending [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "MRTotalNodes",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#1f77b4",
+              "label": "Total [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "MRActiveNodes",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#17becf",
+              "label": "Active [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "LiveDataNodes",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#9467bd",
+              "label": "LiveDataNodes [${LAST}]"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 33,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Node Faults  (any non-zero = investigate)",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 300,
+        "legend": {
+          "position": "bottom"
+        },
+        "metrics": [
+          [
+            "AWS/ElasticMapReduce",
+            "MRUnhealthyNodes",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#d62728",
+              "label": "Unhealthy [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "MRLostNodes",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#e377c2",
+              "label": "Lost [${LAST}]"
+            }
+          ],
+          [
+            "AWS/ElasticMapReduce",
+            "MRDecommissionedNodes",
+            "JobFlowId",
+            "j-XXXXXXXXXXXXX",
+            {
+              "color": "#ff9900",
+              "label": "Decommissioned [${LAST}]"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 39,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "background": "transparent",
+        "markdown": "### 🧰 OS Resources\nPer-node CPU · memory · disk · network · swap (one line per instance, by node.type)"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 41,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "CPU active %",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "legend": {
+          "position": "bottom"
+        },
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        },
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"system\" MetricName=\"cpu_usage_active\"', 'Average', 60)",
+              "label": "",
+              "id": "cpu1"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 41,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Memory used %",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "legend": {
+          "position": "bottom"
+        },
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        },
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"system\" MetricName=\"mem_used_percent\"', 'Average', 60)",
+              "label": "",
+              "id": "mem1"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 41,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Disk used %  (local dirs full → UNHEALTHY nodes)",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "legend": {
+          "position": "bottom"
+        },
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        },
+        "annotations": {
+          "horizontal": [
+            {
+              "value": 80,
+              "label": "warn 80%",
+              "color": "#ff9900",
+              "fill": "none"
+            },
+            {
+              "value": 90,
+              "label": "crit 90%",
+              "color": "#d62728",
+              "fill": "above"
+            }
+          ]
+        },
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"system\" MetricName=\"disk_used_percent\"', 'Average', 60)",
+              "label": "",
+              "id": "disk1"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 47,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Network throughput (bytes / minute)",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "legend": {
+          "position": "bottom"
+        },
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"system\" MetricName=\"net_bytes_recv\"', 'Average', 60)",
+              "label": "",
+              "id": "netr"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"system\" MetricName=\"net_bytes_sent\"', 'Average', 60)",
+              "label": "",
+              "id": "nets"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 47,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Swap used %",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "legend": {
+          "position": "bottom"
+        },
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 100
+          }
+        },
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"system\" MetricName=\"swap_used_percent\"', 'Average', 60)",
+              "label": "",
+              "id": "swap1"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 53,
+      "width": 24,
+      "height": 2,
+      "properties": {
+        "background": "transparent",
+        "markdown": "### ☕ JVM / Daemon Health\nHeap pressure, GC pauses, volume & container faults — NameNode·RM on MASTER, DataNode·NodeManager on CORE"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 55,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "NameNode + RM Heap (MB)",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "legend": {
+          "position": "bottom"
+        },
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-hdfs-namenode\" MetricName=\"JvmMetrics.MemHeapUsedM\"', 'Average', 60)",
+              "id": "nnu",
+              "label": "NameNode Used"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-hdfs-namenode\" MetricName=\"JvmMetrics.MemHeapMaxM\"', 'Average', 60)",
+              "id": "nnm",
+              "label": "NameNode Max"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-resourcemanager\" MetricName=\"JvmMetrics.MemHeapUsedM\"', 'Average', 60)",
+              "id": "rmu",
+              "label": "RM Used"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-resourcemanager\" MetricName=\"JvmMetrics.MemHeapMaxM\"', 'Average', 60)",
+              "id": "rmm",
+              "label": "RM Max"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 55,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "DataNode + NodeManager Heap (MB)",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "legend": {
+          "position": "bottom"
+        },
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-hdfs-datanode\" MetricName=\"JvmMetrics.MemHeapUsedM\"', 'Average', 60)",
+              "id": "dnu",
+              "label": "DataNode Used"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-hdfs-datanode\" MetricName=\"JvmMetrics.MemHeapMaxM\"', 'Average', 60)",
+              "id": "dnm",
+              "label": "DataNode Max"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-nodemanager\" MetricName=\"JvmMetrics.MemHeapUsedM\"', 'Average', 60)",
+              "id": "nmu",
+              "label": "NodeManager Used"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-nodemanager\" MetricName=\"JvmMetrics.MemHeapMaxM\"', 'Average', 60)",
+              "id": "nmm",
+              "label": "NodeManager Max"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 55,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "GC Time (ms per minute)",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "legend": {
+          "position": "bottom"
+        },
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-hdfs-namenode\" MetricName=\"JvmMetrics.GcTimeMillis\"', 'Average', 60)",
+              "id": "namegtr",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "RATE(namegtr)*60",
+              "id": "namegt",
+              "label": "NameNode"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-resourcemanager\" MetricName=\"JvmMetrics.GcTimeMillis\"', 'Average', 60)",
+              "id": "resogtr",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "RATE(resogtr)*60",
+              "id": "resogt",
+              "label": "ResourceManager"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-hdfs-datanode\" MetricName=\"JvmMetrics.GcTimeMillis\"', 'Average', 60)",
+              "id": "datagtr",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "RATE(datagtr)*60",
+              "id": "datagt",
+              "label": "DataNode"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-nodemanager\" MetricName=\"JvmMetrics.GcTimeMillis\"', 'Average', 60)",
+              "id": "nodegtr",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "RATE(nodegtr)*60",
+              "id": "nodegt",
+              "label": "NodeManager"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 61,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "GC Count (collections per minute)",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "legend": {
+          "position": "bottom"
+        },
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-hdfs-namenode\" MetricName=\"JvmMetrics.GcCount\"', 'Average', 60)",
+              "id": "namegcr",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "RATE(namegcr)*60",
+              "id": "namegc",
+              "label": "NameNode"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-resourcemanager\" MetricName=\"JvmMetrics.GcCount\"', 'Average', 60)",
+              "id": "resogcr",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "RATE(resogcr)*60",
+              "id": "resogc",
+              "label": "ResourceManager"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-hdfs-datanode\" MetricName=\"JvmMetrics.GcCount\"', 'Average', 60)",
+              "id": "datagcr",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "RATE(datagcr)*60",
+              "id": "datagc",
+              "label": "DataNode"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-nodemanager\" MetricName=\"JvmMetrics.GcCount\"', 'Average', 60)",
+              "id": "nodegcr",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "RATE(nodegcr)*60",
+              "id": "nodegc",
+              "label": "NodeManager"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 61,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "DataNode HDFS Capacity (GB) & Failed Volumes",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "legend": {
+          "position": "bottom"
+        },
+        "yAxis": {
+          "left": {
+            "label": "GB",
+            "showUnits": false
+          },
+          "right": {
+            "label": "failed volumes",
+            "showUnits": false,
+            "min": 0
+          }
+        },
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-hdfs-datanode\" MetricName=\"FSDatasetState.DfsUsed\"', 'Average', 60)",
+              "id": "dub",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "dub/1073741824",
+              "id": "dugb",
+              "label": "DfsUsed (GB)",
+              "color": "#1f77b4"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-hdfs-datanode\" MetricName=\"FSDatasetState.Remaining\"', 'Average', 60)",
+              "id": "drb",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "drb/1073741824",
+              "id": "drgb",
+              "label": "Remaining (GB)",
+              "color": "#2ca02c"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-hdfs-datanode\" MetricName=\"FSDatasetState.Capacity\"', 'Average', 60)",
+              "id": "dcb",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "dcb/1073741824",
+              "id": "dcgb",
+              "label": "Capacity (GB)",
+              "color": "#7f7f7f"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-hdfs-datanode\" MetricName=\"FSDatasetState.NumFailedVolumes\"', 'Maximum', 60)",
+              "id": "dvol",
+              "label": "Failed Volumes",
+              "color": "#d62728",
+              "yAxis": "right"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 61,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "NodeManager Containers & Dirs",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "legend": {
+          "position": "bottom"
+        },
+        "yAxis": {
+          "left": {
+            "label": "count",
+            "showUnits": false
+          },
+          "right": {
+            "label": "cpu %",
+            "showUnits": false
+          }
+        },
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-nodemanager\" MetricName=\"NodeManagerMetrics.ContainersFailed\"', 'Maximum', 60)",
+              "id": "cf",
+              "label": "ContainersFailed"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-nodemanager\" MetricName=\"NodeManagerMetrics.ContainersRunning\"', 'Average', 60)",
+              "id": "cr",
+              "label": "ContainersRunning"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-nodemanager\" MetricName=\"NodeManagerMetrics.BadLocalDirs\"', 'Maximum', 60)",
+              "id": "bld",
+              "label": "BadLocalDirs"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-nodemanager\" MetricName=\"NodeManagerMetrics.ContainerCpuUtilization\"', 'Average', 60)",
+              "id": "ccu",
+              "label": "ContainerCpuUtil",
+              "yAxis": "right"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 67,
+      "width": 24,
+      "height": 6,
+      "properties": {
+        "title": "ResourceManager — NodeManager fleet health (ClusterMetrics)",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 60,
+        "legend": {
+          "position": "bottom"
+        },
+        "metrics": [
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-resourcemanager\" MetricName=\"ClusterMetrics.NumActiveNMs\"', 'Average', 60)",
+              "id": "na",
+              "label": "Active NMs"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-resourcemanager\" MetricName=\"ClusterMetrics.NumLostNMs\"', 'Maximum', 60)",
+              "id": "nl",
+              "label": "Lost NMs"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-resourcemanager\" MetricName=\"ClusterMetrics.NumUnhealthyNMs\"', 'Maximum', 60)",
+              "id": "nu",
+              "label": "Unhealthy NMs"
+            }
+          ],
+          [
+            {
+              "expression": "SEARCH('{CWAgent,cluster.id,instance.id,node.type,service.name} cluster.id=\"j-XXXXXXXXXXXXX\" service.name=\"hadoop-yarn-resourcemanager\" MetricName=\"ClusterMetrics.NumDecommissionedNMs\"', 'Maximum', 60)",
+              "id": "nd",
+              "label": "Decommissioned NMs"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

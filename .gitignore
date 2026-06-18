@@ -1,0 +1,14 @@
+# Internal working notes & cluster-specific evidence — not part of the shareable artifact
+NOTEPAD.md
+baseline-*.json
+emr-metrics-reconfig.json
+jvm-metrics-discovered.json
+metric-data-queries.json
+jvm-get-metric-data-evidence.txt
+qa-renders*/
+*.bak.json
+
+# opencode / local tooling
+.omo/
+.opencode/
+opencode.json
